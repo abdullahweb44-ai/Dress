@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura by Abdullah Chudhary - Premium Fashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>VELOURA</h1>
+                <span class="by-text">by Abdullah Chudhary</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#collections" class="nav-link">Collections</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+            </div>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <button class="icon-btn" id="wishlistBtn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <div class="admin-profile-nav" id="adminProfileNav">
+                    <div class="admin-profile-avatar">AC</div>
+                    <div class="admin-profile-info">
+                        <span class="admin-profile-name">Abdullah Chudhary</span>
+                        <span class="admin-profile-role">Admin</span>
+                    </div>
+                </div>
+                <button class="icon-btn" id="adminBtn">
+                    <i class="fas fa-user-shield"></i>
+                </button>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">New Collection 2026</span>
+            <h1 class="hero-title">Elevate Your Style</h1>
+            <p class="hero-subtitle">Discover the finest collection of luxury fashion curated for the modern individual</p>
+            <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                Explore Collection
+            </button>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="collections" id="collections">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Collections</h2>
+                <p class="section-subtitle">Curated styles for every occasion</p>
+            </div>
+            <div class="collections-grid">
+                <div class="collection-card" data-category="men">
+                    <div class="collection-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Men's Collection</h3>
+                    <p>Sophisticated & Modern</p>
+                </div>
+                <div class="collection-card" data-category="women">
+                    <div class="collection-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Women's Collection</h3>
+                    <p>Elegant & Timeless</p>
+                </div>
+                <div class="collection-card" data-category="streetwear">
+                    <div class="collection-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Streetwear</h3>
+                    <p>Bold & Urban</p>
+                </div>
+                <div class="collection-card" data-category="luxury">
+                    <div class="collection-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Luxury Collection</h3>
+                    <p>Exclusive & Premium</p>
+                </div>
+                <div class="collection-card" data-category="traditional">
+                    <div class="collection-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Traditional Wear</h3>
+                    <p>Classic & Cultural</p>
+                </div>
+                <div class="collection-card" data-category="summer">
+                    <div class="collection-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Summer Collection</h3>
+                    <p>Light & Breezy</p>
+                </div>
+                <div class="collection-card" data-category="bridal">
+                    <div class="collection-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Bridal Collection</h3>
+                    <p>Elegant & Dreamy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trending Products</h2>
+                <p class="section-subtitle">Handpicked styles just for you</p>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="men">Men</button>
+                <button class="filter-btn" data-filter="women">Women</button>
+                <button class="filter-btn" data-filter="streetwear">Streetwear</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+                <button class="filter-btn" data-filter="traditional">Traditional</button>
+                <button class="filter-btn" data-filter="summer">Summer</button>
+                <button class="filter-btn" data-filter="bridal">Bridal</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real experiences from real people</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Absolutely stunning quality! The luxury collection exceeded all my expectations. Every piece feels premium and the attention to detail is remarkable."</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">SJ</div>
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>Fashion Enthusiast</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Best online shopping experience I've had! Fast delivery, premium packaging, and the clothes fit perfectly. Veloura has become my go-to fashion destination."</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">MC</div>
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <span>Style Blogger</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The streetwear collection is absolutely fire! Unique pieces you won't find anywhere else. Abdullah Chudhary has created something truly special here."</p>
+                    <div class="customer-info">
+                        <div class="customer-avatar">AR</div>
+                        <div>
+                            <h4>Alex Rivera</h4>
+                            <span>Urban Fashion Lover</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Join Our Exclusive Club</h2>
+                <p>Subscribe to receive updates on new arrivals, exclusive offers, and fashion tips</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>VELOURA</h3>
+                    <p class="footer-brand">by Abdullah Chudhary</p>
+                    <p class="footer-desc">Redefining luxury fashion with timeless elegance and modern sophistication.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="#products">Men's Collection</a>
+                    <a href="#products">Women's Collection</a>
+                    <a href="#products">Streetwear</a>
+                    <a href="#products">Luxury Items</a>
+                    <a href="#products">Traditional Wear</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Story</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Veloura by Abdullah Chudhary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="cart-sidebar" id="wishlistSidebar">
+        <div class="cart-header">
+            <h3>My Wishlist</h3>
+            <button class="close-btn" id="closeWishlist">&times;</button>
+        </div>
+        <div class="cart-items" id="wishlistItems">
+            <div class="empty-cart">
+                <i class="fas fa-heart"></i>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content modal-large checkout-modal">
+            <span class="close-btn" id="closeCheckout">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Checkout</h2>
+            
+            <div class="checkout-container">
+                <!-- Order Summary -->
+                <div class="checkout-section">
+                    <h3>Order Summary</h3>
+                    <div class="checkout-items" id="checkoutItems">
+                        <!-- Items will be loaded here -->
+                    </div>
+                    <div class="checkout-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="checkoutShipping">$10.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (10%):</span>
+                            <span id="checkoutTax">$0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Total:</span>
+                            <span id="checkoutGrandTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-section">
+                    <form id="checkoutForm">
+                        <h3>Shipping Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" id="checkoutFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" id="checkoutLastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="checkoutEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="checkoutPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Street Address *</label>
+                            <input type="text" id="checkoutAddress" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" id="checkoutCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State/Province *</label>
+                                <input type="text" id="checkoutState" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ZIP/Postal Code *</label>
+                                <input type="text" id="checkoutZip" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country *</label>
+                                <input type="text" id="checkoutCountry" value="USA" required>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 2rem;">Payment Method</h3>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <div class="payment-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Credit/Debit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="paypal">
+                                <div class="payment-card">
+                                    <i class="fab fa-paypal"></i>
+                                    <span>PayPal</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cod">
+                                <div class="payment-card">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Cash on Delivery</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="cardPaymentSection" class="payment-section">
+                            <div class="form-group">
+                                <label>Card Number *</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date *</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV *</label>
+                                    <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" required>
+                                <span>I agree to the Terms & Conditions and Privacy Policy</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-block btn-large">
+                            <i class="fas fa-lock"></i> Place Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase. Your order has been confirmed.</p>
+            <div class="order-details">
+                <p><strong>Order ID:</strong> <span id="orderIdDisplay">#12345</span></p>
+                <p><strong>Total Amount:</strong> <span id="orderTotalDisplay">$0.00</span></p>
+                <p><strong>Estimated Delivery:</strong> 3-5 Business Days</p>
+            </div>
+            <p class="success-message">A confirmation email has been sent to your email address.</p>
+            <button class="btn-primary btn-block" onclick="closeOrderSuccess()">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content admin-login-box">
+            <span class="close-btn" id="closeAdminLogin">&times;</span>
+            <div class="admin-login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Admin Login</h2>
+                <p>Veloura Dashboard Access</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+                <p class="admin-hint">Default: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-sidebar">
+            <div class="admin-brand">
+                <h2>VELOURA</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="admin-nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="admin-nav-item" data-section="profile">
+                    <i class="fas fa-user-circle"></i> My Profile
+                </a>
+                <a href="#" class="admin-nav-item" data-section="products">
+                    <i class="fas fa-box"></i> Products
+                </a>
+                <a href="#" class="admin-nav-item" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </a>
+                <a href="#" class="admin-nav-item" data-section="customers">
+                    <i class="fas fa-users"></i> Customers
+                </a>
+                <a href="#" class="admin-nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <button class="admin-logout-btn" id="adminLogoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <div class="admin-main">
+            <div class="admin-header">
+                <h1 id="adminSectionTitle">Dashboard</h1>
+                <div class="admin-user-info">
+                    <span id="adminUserName">Abdullah Chudhary</span>
+                    <div class="admin-avatar">AC</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="admin-section active" id="dashboardSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Customers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-welcome">
+                    <h2>Welcome back, Abdullah Chudhary! 👋</h2>
+                    <p>Manage your Veloura fashion store from this dashboard</p>
+                </div>
+            </div>
+
+            <!-- My Profile Section -->
+            <div class="admin-section" id="profileSection">
+                <div class="profile-container">
+                    <!-- Profile Header Card -->
+                    <div class="profile-header-card">
+                        <div class="profile-avatar-large">
+                            <span id="profileAvatarText">AC</span>
+                        </div>
+                        <div class="profile-header-info">
+                            <h2 id="profileDisplayName">Abdullah Chudhary</h2>
+                            <p id="profileDisplayEmail">abdullah@veloura.com</p>
+                            <span class="profile-badge">Store Owner</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid">
+                        <!-- Personal Information -->
+                        <div class="profile-card">
+                            <div class="profile-card-header">
+                                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                                <button class="btn-edit-small" onclick="enableEditProfile()">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                            <form id="profilePersonalForm" class="profile-form">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileOwnerName" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="profileOwnerEmail" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="profileOwnerPhone" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>WhatsApp Number</label>
+                                    <input type="tel" id="profileOwnerWhatsapp" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Store Location</label>
+                                    <input type="text" id="profileStoreLocation" disabled>
+                                </div>
+                                <button type="submit" class="btn-primary" id="saveProfileBtn" style="display: none;">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Store Information -->
+                        <div class="profile-card">
+                            <div class="profile-card-header">
+                                <h3><i class="fas fa-store"></i> Store Information</h3>
+                            </div>
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <span class="info-label">Store Name:</span>
+                                    <span class="info-value" id="profileStoreName">VELOURA</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Brand Tagline:</span>
+                                    <span class="info-value" id="profileBrandTagline">by Abdullah Chudhary</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Total Products:</span>
+                                    <span class="info-value" id="profileTotalProducts">0</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Store Status:</span>
+                                    <span class="info-value"><span class="status-badge active">Active</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="profile-card">
+                            <div class="profile-card-header">
+                                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                            </div>
+                            <div class="quick-actions">
+                                <button class="action-btn" onclick="quickAddProduct()">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Add New Product</span>
+                                </button>
+                                <button class="action-btn" onclick="switchAdminSection('products')">
+                                    <i class="fas fa-box"></i>
+                                    <span>Manage Products</span>
+                                </button>
+                                <button class="action-btn" onclick="switchAdminSection('settings')">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Store Settings</span>
+                                </button>
+                                <button class="action-btn" onclick="viewStorefront()">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Storefront</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="profile-card">
+                            <div class="profile-card-header">
+                                <h3><i class="fas fa-share-alt"></i> Social Media</h3>
+                            </div>
+                            <div class="social-links-list">
+                                <div class="social-link-item">
+                                    <i class="fab fa-instagram"></i>
+                                    <span id="profileInstagram">Not connected</span>
+                                </div>
+                                <div class="social-link-item">
+                                    <i class="fab fa-facebook"></i>
+                                    <span id="profileFacebook">Not connected</span>
+                                </div>
+                                <div class="social-link-item">
+                                    <i class="fab fa-twitter"></i>
+                                    <span id="profileTwitter">Not connected</span>
+                                </div>
+                                <div class="social-link-item">
+                                    <i class="fab fa-tiktok"></i>
+                                    <span id="profileTiktok">Not connected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="profile-card full-width">
+                            <div class="profile-card-header">
+                                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Products Updated</strong></p>
+                                        <span>You have <span id="activityProductCount">0</span> products in your store</span>
+                                    </div>
+                                    <div class="activity-time">Today</div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Admin Login</strong></p>
+                                        <span>Successful login to admin dashboard</span>
+                                    </div>
+                                    <div class="activity-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="admin-section active" id="dashboardSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Customers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-welcome">
+                    <h2>Welcome back, Abdullah Chudhary! 👋</h2>
+                    <p>Manage your Veloura fashion store from this dashboard</p>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="admin-section" id="productsSection">
+                <div class="section-actions">
+                    <button class="btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="admin-section" id="ordersSection">
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem; color: #7f8c8d;">
+                                    No orders yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div class="admin-section" id="customersSection">
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Orders</th>
+                                <th>Total Spent</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 2rem; color: #7f8c8d;">
+                                    No customers yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="admin-section" id="settingsSection">
+                <div class="settings-grid">
+                    <!-- Store Information -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-store"></i> Store Information</h3>
+                        <form id="storeInfoForm">
+                            <div class="form-group">
+                                <label>Store Name</label>
+                                <input type="text" id="storeName" value="VELOURA">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Tagline</label>
+                                <input type="text" id="brandTagline" value="by Abdullah Chudhary">
+                            </div>
+                            <div class="form-group">
+                                <label>Website Title</label>
+                                <input type="text" id="websiteTitle" value="Veloura - Premium Fashion">
+                            </div>
+                            <div class="form-group">
+                                <label>Store Description</label>
+                                <textarea id="storeDescription" rows="3">Redefining luxury fashion with timeless elegance and modern sophistication.</textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <form id="personalInfoForm">
+                            <div class="form-group">
+                                <label>Owner Name</label>
+                                <input type="text" id="ownerName" value="Abdullah Chudhary">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="ownerEmail" value="abdullah@veloura.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="ownerPhone" value="+1 234 567 8900">
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp Number</label>
+                                <input type="tel" id="ownerWhatsapp" value="+1 234 567 8900">
+                            </div>
+                            <div class="form-group">
+                                <label>Store Location</label>
+                                <input type="text" id="storeLocation" value="New York, USA">
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-share-alt"></i> Social Media Links</h3>
+                        <form id="socialMediaForm">
+                            <div class="form-group">
+                                <label><i class="fab fa-instagram"></i> Instagram</label>
+                                <input type="url" id="socialInstagram" placeholder="https://instagram.com/veloura">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fab fa-facebook"></i> Facebook</label>
+                                <input type="url" id="socialFacebook" placeholder="https://facebook.com/veloura">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fab fa-tiktok"></i> TikTok</label>
+                                <input type="url" id="socialTiktok" placeholder="https://tiktok.com/@veloura">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fab fa-youtube"></i> YouTube</label>
+                                <input type="url" id="socialYoutube" placeholder="https://youtube.com/@veloura">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fab fa-twitter"></i> X / Twitter</label>
+                                <input type="url" id="socialTwitter" placeholder="https://twitter.com/veloura">
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Store Customization -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-palette"></i> Store Customization</h3>
+                        <form id="customizationForm">
+                            <div class="form-group">
+                                <label>Hero Banner Title</label>
+                                <input type="text" id="heroTitle" value="Elevate Your Style">
+                            </div>
+                            <div class="form-group">
+                                <label>Hero Banner Subtitle</label>
+                                <textarea id="heroSubtitle" rows="2">Discover the finest collection of luxury fashion curated for the modern individual</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Footer Copyright Text</label>
+                                <input type="text" id="footerText" value="2026 Veloura by Abdullah Chudhary. All rights reserved.">
+                            </div>
+                            <div class="form-group">
+                                <label>Theme Mode</label>
+                                <select id="themeMode">
+                                    <option value="light">Light Mode</option>
+                                    <option value="dark">Dark Mode</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Form Modal -->
+    <div class="modal" id="productFormModal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" id="closeProductForm">&times;</span>
+            <h2 id="productFormTitle">Add New Product</h2>
+            <form id="productForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="productCategory" required>
+                            <option value="men">Men</option>
+                            <option value="women">Women</option>
+                            <option value="streetwear">Streetwear</option>
+                            <option value="luxury">Luxury</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="summer">Summer</option>
+                            <option value="bridal">Bridal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="productStock" value="10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Sizes (comma separated)</label>
+                    <input type="text" id="productSizes" placeholder="S, M, L, XL" required>
+                </div>
+                <div class="form-group">
+                    <label>Colors (comma separated)</label>
+                    <input type="text" id="productColors" placeholder="Black, White, Blue" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Image URL</label>
+                    <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating (1-5)</label>
+                    <input type="number" id="productRating" min="1" max="5" step="0.1" value="4.5" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-save"></i> Save Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
